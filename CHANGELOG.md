@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.6]
+
+- A GS1 Digital Link among the EPCs, in `epcList`, `parentID` or `childEPCs`, is checked like the
+  same identifier as a URN. A GTIN of the wrong length is refused with a 400 that names the field
+  and the value. URIs of other identifier schemes pass.
+- An identifier the translator refuses, such as an LGTIN with a short GTIN, ends the capture job
+  with a 400 "Validation failed" and a readable message. Capture errors carry no stack traces.
+- A document that holds the same event twice reports exactly that one error.
+- Capturing an event that is already stored, from a new document, succeeds and stores it once,
+  so a document sent again after a timeout is safe.
+- Built on `io.openepcis` 0.9.6 from Maven Central, with quarkus-opensearch 3.4.5.
+
 ## [0.9.5]
 
 - EPCIS 1.2 XML output carries only the EPCIS namespaces, no stray `xmlns:xalan` declaration.
