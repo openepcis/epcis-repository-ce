@@ -71,7 +71,7 @@ services:
         done
 
   epcis-repository:
-    image: ghcr.io/openepcis/openepcis-quarkus-rest-api-ce:0.9.5
+    image: ghcr.io/openepcis/openepcis-quarkus-rest-api-ce:0.9.6
     depends_on:
       opensearch:
         condition: service_healthy
